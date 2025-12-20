@@ -2,13 +2,10 @@
 CXX = g++
 
 # Compiler Flags
-CXXFLAGS = -std=c++11 -Wall -Wextra
-
-# Include directories
-INCLUDES = -Isrc/ -I/opt/homebrew/Cellar/openssl@1.1/1.1.1u/include/
+CXXFLAGS = -std=c++11 -Wall -Wextra -Isrc/ -I/opt/homebrew/opt/openssl@1.1/include
 
 # Libraries
-LIBS = -L/opt/homebrew/Cellar/openssl@3/3.1.2/lib/ -lssl -lcrypto
+LIBS = -L/opt/homebrew/opt/openssl@1.1/lib -lssl -lcrypto
 
 # Source Files
 SRC_DIR = src
@@ -28,7 +25,7 @@ $(EXEC): $(OBJECTS)
 	$(CXX) $(CXXFLAGS) -o $@ $^ $(LIBS)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
-	$(CXX) $(CXXFLAGS) $(INCLUDES) -c -o $@ $<
+	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
 # Create the obj directory if it doesn't exist
 $(OBJECTS): | $(OBJ_DIR)
